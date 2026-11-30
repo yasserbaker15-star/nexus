@@ -1,6 +1,6 @@
 /* Service Worker - نيكسوس
    غيّر رقم VERSION عند كل تحديث للموقع عشان يتحدّث عند المستخدمين. */
-const VERSION = 'v2';
+const VERSION = 'v3';
 const CORE_CACHE = 'nexus-core-' + VERSION;
 const RUNTIME_CACHE = 'nexus-runtime-' + VERSION;
 
@@ -8,11 +8,11 @@ const CORE_ASSETS = [
   './',
   'manifest.webmanifest',
   'favicon.ico',
-  'icons/icon-192.png',
-  'icons/icon-512.png',
-  'icons/maskable-192.png',
-  'icons/maskable-512.png',
-  'icons/apple-touch-icon.png'
+  'icon-192.png',
+  'icon-512.png',
+  'maskable-192.png',
+  'maskable-512.png',
+  'apple-touch-icon.png'
 ];
 
 // مكتبات خارجية يحتاجها الموقع: تنحفظ عند أول تشغيل عشان التطبيق يفتح أسرع وبدون نت
@@ -24,7 +24,7 @@ const CACHEABLE_HOSTS = [
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
-    caches.open(CORE_CACHE).then((c) => c.addAll(CORE_ASSETS)).then(() => self.skipWaiting())
+    caches.open(CORE_CACHE).then((c) => Promise.allSettled(CORE_ASSETS.map((a) => c.add(a)))).then(() => self.skipWaiting())
   );
 });
 
