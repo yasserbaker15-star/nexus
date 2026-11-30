@@ -1,6 +1,6 @@
 /* Service Worker - نيكسوس
    غيّر رقم VERSION عند كل تحديث للموقع عشان يتحدّث عند المستخدمين. */
-const VERSION = 'v1';
+const VERSION = 'v2';
 const CORE_CACHE = 'nexus-core-' + VERSION;
 const RUNTIME_CACHE = 'nexus-runtime-' + VERSION;
 
@@ -90,6 +90,9 @@ self.addEventListener('fetch', (event) => {
     event.respondWith(staleWhileRevalidate(req));
     return;
   }
+
+  // Pyodide (تشغيل بايثون): ملفات كبيرة ومعقدة، نتركها تمر مباشرة بدون تدخل
+  if (url.pathname.includes('/pyodide/')) return;
 
   // مكتبات CDN
   if (CACHEABLE_HOSTS.includes(url.hostname)) {
